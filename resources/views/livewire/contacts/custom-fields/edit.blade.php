@@ -1,0 +1,48 @@
+<div>
+    <form wire:submit.prevent="update">
+        <h3>Editar Campo Personalizado</h3>
+
+        @if (session()->has('message'))
+            <div style="color: green;">{{ session('message') }}</div>
+        @endif
+
+        <div class="row">
+            <div class="col-6">
+                <label for="label">Label (Nome do Campo):</label>
+                <input type="text" class="form-control" id="label" wire:model="label">
+                @error('label') <span style="color: red;">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="col-6">
+                <label for="type">Tipo do Campo:</label>
+                <select id="type" class="form-control" wire:model.live="type">
+                    @foreach($fieldTypes as $key => $value)
+                        <option value="{{ $key }}">{{ $value }}</option>
+                    @endforeach
+                </select>
+                @error('type') <span style="color: red;">{{ $message }}</span> @enderror
+            </div>
+        </div>
+
+        @if ($type === 'select')
+            <div style="margin-top: 10px; border: 1px solid #ccc; padding: 10px;">
+                <strong>Opções (uma por linha):</strong>
+                <br>
+                <textarea 
+                    class="form-control"
+                    wire:model="optionsString" 
+                    rows="5" 
+                    placeholder="Opção 1&#10;Opção 2&#10;Opção 3">
+                </textarea>
+                @error('optionsString') <span style="color: red;">{{ $message }}</span> @enderror
+            </div>
+        @endif
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ route('custom-fields.manage') }}" class="btn btn-secondary" style="margin-top: 15px;"><i class="fa-solid fa-arrow-left me-1"></i> Voltar</a>
+            <button type="submit" class="btn btn-success" style="margin-top: 15px;">
+                <i class="fa-solid fa-floppy-disk me-1"></i> Atualizar
+            </button>
+        </div>
+    </form>
+</div>

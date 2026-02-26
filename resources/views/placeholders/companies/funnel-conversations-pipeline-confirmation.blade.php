@@ -1,0 +1,15 @@
+<div class="shadow-sm p-3">
+    <div class="card-body bg-ryko">
+        <div class="d-flex align-items-center justify-content-start mb-2">
+            Confirmações
+        </div>
+        <div>
+            <h2 class="fw-bold mt-2">
+                <span wire:loading>
+                    <x-loading.spinner wire:loading.class='rotate-show' />
+                </span>
+                Carregando
+            </h2>
+        </div>
+    </div>
+</div>

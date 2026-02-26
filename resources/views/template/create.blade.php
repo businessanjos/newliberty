@@ -1,0 +1,50 @@
+@extends('layouts.app', ['title' => 'Cadastrar template'])
+
+@section('head')
+    <link type="text/css" href="{{ asset('livewire/spinner.css') }}" rel="stylesheet">
+
+    <style>
+        .custom-card{
+            background: #efe7dd url('https://cloud.githubusercontent.com/assets/398893/15136779/4e765036-1639-11e6-9201-67e728e86f39.jpg') repeat;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .chat_box_body_other {
+            background: whitesmoke;
+            padding: 16px 15px;
+            color: #666;
+            font-weight: 400;
+            float: left;
+            margin-left: 10px;
+            margin: 10px 0;
+            margin-bottom: 10px;
+            position: relative;
+            border-radius: 25px;
+        }
+    </style>
+@endsection
+
+@section('content')
+    <div class="header pb-8 pt-5 pt-md-8">
+    </div>
+    <div class="container-fluid mt--9">
+        @if (session('error'))
+            <div class="alert alert-danger" role="alert">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if (session('success'))
+            <div class="alert alert-success" role="alert">
+                {{ session('success') }}
+            </div>
+        @endif
+        <livewire:templates.create.index :$channel_official :$types :$channels :$categories :$hasDate/>
+    </div>
+@endsection
+
+
+@section('js')
+    <script src="{{asset('vendor/wavesurfer/wavesurfer.min.js')}}"></script>
+@endsection

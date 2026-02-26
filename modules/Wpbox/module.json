@@ -1,0 +1,361 @@
+{
+    "alias": "wpbox",
+    "version": "1.3",
+    "alwayson": true,
+    "description": "",
+    "beforeMainMenus": true,
+    "nameSpace": "Modules\\Wpbox",
+    "hasDashboardInfo": true,
+    "keywords": [],
+    "active": 1,
+    "order": 0,
+    "providers": ["Modules\\Wpbox\\Providers\\Main"],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "global_fields": [
+        {
+            "separator": "One Signal",
+            "title": "One signal app id",
+            "key": "ONE_SIGNAL_APP_ID",
+            "help": "Get it from https://onesignal.com. It is used for web push notifications",
+            "ftype": "input",
+            "value": ""
+        },
+        {
+            "title": "One signal Rest API key",
+            "key": "ONE_SIGNAL_REST_API_KEY",
+            "help": "Get it from https://onesignal.com",
+            "ftype": "input",
+            "value": ""
+        },
+        {
+            "separator": "Google Maps",
+            "title": "Google Maps Key - used in campaign analytics",
+            "key": "GOOGLE_MAPS_API_KEY",
+            "ftype": "input",
+            "value": ""
+        },
+        {
+            "title": "Enable google maps on campaign details",
+            "key": "GOOGLE_MAPS_ENABLED_ON_DETAILS",
+            "ftype": "bool",
+            "value": true
+        },
+        {
+            "separator": "Landing page links",
+            "title": "Privacy Policy link",
+            "key": "PRIVACY_POLICY_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": ""
+        },
+        {
+            "title": "Tersm of use policy link",
+            "key": "TERMS_OF_SERVICE_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": ""
+        },
+        {
+            "title": "Disclaimer policy link",
+            "key": "DISCLAIMER_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": ""
+        },
+        {
+            "separator": "Social links",
+            "title": "Facebook",
+            "key": "FACEBOOK_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": "#"
+        },
+        {
+            "title": "Instagram",
+            "key": "INSTAGRAM_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": "#"
+        },
+        {
+            "title": "X link",
+            "key": "X_URL",
+            "ftype": "input",
+            "type": "text",
+            "value": "#"
+        }
+    ],
+    "vendor_fields": [
+        {
+            "separator": "WebHooks",
+            "title": "Os dados recebidos do Whatsapp serão reenviados para",
+            "key": "whatsapp_data_send_webhook",
+            "ftype": "input",
+            "icon": "🔗",
+            "value": ""
+        },
+        {
+            "separator": "Configurações do chat",
+            "title": "Números de telefone na lista negra",
+            "key": "black_listed_phone_numbers",
+            "ftype": "input",
+            "value": "",
+            "icon": "💬"
+        },
+        {
+            "separator": "Configurações da IA",
+            "title": "Mensagem enviada quando é esperado atraso na resposta",
+            "key": "delay_response",
+            "ftype": "input",
+            "value": "Só um momento, terei a resposta em breve",
+            "icon": "🤖"
+        }
+    ],
+    "staffmenus": [
+        {
+            "id": "apresentation",
+            "name": "Apresentação",
+            "icon": "bi bi-file-easel",
+            "route": "apresentation.index"
+        },
+        {
+            "id": "chat",
+            "name": "Chat",
+            "icon": "ni ni-chat-round ",
+            "route": "chat.index",
+            "color": "#2dce89"
+        },
+        {
+            "name": "Simulador",
+            "icon": "bi bi-chat-dots",
+            "route": "simulation.index",
+            "color": "#2dce89",
+            "manager_only": true
+        },
+        {
+            "id": "campaigns",
+            "name": "Campaigns",
+            "icon": "ni ni-send ",
+            "route": "campaigns.index"
+        },
+        {
+            "id": "templates",
+            "name": "Templates",
+            "icon": "ni ni-delivery-fast ",
+            "route": "templates.index",
+            "isGroup": true,
+            "menus": [
+                {
+                    "name": "Lista de Templates",
+                    "icon": "ni ni-delivery-fast ",
+                    "route": "templates.index",
+                    "margin-left": 10
+                },
+                {
+                    "name": "Lembretes",
+                    "icon": "ni ni-bell-55",
+                    "route": "reminders.index",
+                    "margin-left": 10,
+                    "manager_only": true
+                }
+            ]
+        },
+        {
+            "id": "kanban",
+            "name": "Kanban",
+            "icon": "ni ni-ungroup ",
+            "route": "kanban_lists.index",
+            "params": 1,
+            "color": "#2dce89"
+        },
+        {
+            "id": "contacts",
+            "name": "Contacts",
+            "icon": "bi bi-people ",
+            "isGroup": true,
+            "menus": [
+                {
+                    "name": "Lista de Contatos",
+                    "icon": "bi bi-people ",
+                    "route": "contacts.index",
+                    "margin-left": 10
+                },
+                {
+                    "name": "Importar Contatos",
+                    "icon": "ni ni-cloud-upload-96 ",
+                    "route": "imports.index"
+                }
+            ]
+        },
+        {
+            "id": "products",
+            "name": "Produtos",
+            "icon": "bi bi-bullseye",
+            "route": "products.index"
+        },
+        {
+            "id": "lost-reason",
+            "name": "Motivos de perca",
+            "icon": "bi bi-body-text",
+            "route": "lost-reason-negotiation.index"
+        },
+        {
+            "id": "schedule",
+            "name": "Agenda",
+            "icon": "bi bi-calendar2-week",
+            "route": "schedule.index"
+        }
+    ],
+
+    "ownermenus": [
+        {
+            "id": "apresentation",
+            "name": "Apresentação",
+            "icon": "bi bi-file-easel",
+            "route": "apresentation.index"
+        },
+        {
+            "id": "training",
+            "name": "IAssistente",
+            "icon": "bi bi-robot",
+            "route": "ai-training.index",
+            "color": "#2dce89"
+        },
+        {
+            "name": "Simulador",
+            "icon": "bi bi-chat-dots",
+            "route": "simulation.index",
+            "color": "#2dce89"
+        },
+        {
+            "name": "Chat",
+            "icon": "ni ni-chat-round ",
+            "route": "chat.index",
+            "color": "#2dce89"
+        },
+
+        {
+            "id": "journey",
+            "name": "Follow Journey",
+            "icon": "ni ni-spaceship ",
+            "route": "follow-up-rule.create",
+            "color": "#2dce89"
+        },
+        {
+            "name": "Etiquetas",
+            "icon": "ni ni-tag ",
+            "route": "tags.index",
+            "params": 1,
+            "color": "#2dce89"
+        },
+        {
+            "name": "Kanban",
+            "icon": "bi bi-kanban ",
+            "route": "kanban_lists.index",
+            "params": 1,
+            "color": "#2dce89"
+        },
+        {
+            "id": "contactMenu",
+            "name": "Contacts",
+            "icon": "bi bi-people ",
+            "isGroup": true,
+            "menus": [
+                {
+                    "name": "Lista de Contatos",
+                    "icon": "bi bi-people ",
+                    "route": "contacts.index",
+                    "margin-left": 10
+                },
+                {
+                    "name": "Campos Personalizados",
+                    "icon": "bi bi-file-earmark-person-fill ",
+                    "route": "custom-fields.manage",
+                    "margin-left": 10
+                },
+                {
+                    "name": "Importar Contatos",
+                    "icon": "ni ni-cloud-upload-96 ",
+                    "route": "imports.index"
+                },
+                {
+                    "name": "Distribuição de Leads",
+                    "icon": "bi bi-arrow-repeat",
+                    "route": "leads-distribution.index"
+                }
+            ]
+        },
+        {
+            "id": "assistant",
+            "name": "Assistente",
+            "icon": "ni ni-single-02 ",
+            "route": "ia.index"
+        },
+        {
+            "id": "whatsapp",
+            "name": "Conexões",
+            "icon": "ni ni-button-play ",
+            "route": "whatsapp.setup"
+        },
+        {
+            "id": "templates",
+            "name": "Templates",
+            "icon": "ni ni-delivery-fast ",
+            "route": "templates.index",
+            "isGroup": true,
+            "menus": [
+                {
+                    "name": "Lista de Templates",
+                    "icon": "ni ni-delivery-fast ",
+                    "route": "templates.index",
+                    "margin-left": 10
+                },
+                {
+                    "name": "Lembretes",
+                    "icon": "ni ni-bell-55 ",
+                    "route": "reminders.index",
+                    "margin-left": 10
+                }
+            ]
+        },
+        {
+            "id": "campanhas",
+            "name": "Campanhas",
+            "icon": "ni ni-spaceship ",
+            "route": "campaigns.index"
+        },
+
+        {
+            "id": "agendaAutomotive",
+            "name": "Visita",
+            "icon": "ni ni-calendar-grid-58 ",
+            "route": "agenda.setup"
+        },
+        {
+            "id": "integrations",
+            "name": "Integrações",
+            "icon": "bi bi-plugin",
+            "route": "integrations.index"
+        },
+        {
+            "id": "products",
+            "name": "Produtos",
+            "icon": "bi bi-bullseye",
+            "route": "products.index"
+        },
+        {
+            "id": "lost-reason",
+            "name": "Motivos de perca",
+            "icon": "bi bi-body-text",
+            "route": "lost-reason-negotiation.index"
+        },
+        {
+            "id": "schedule",
+            "name": "Agenda",
+            "icon": "bi bi-calendar2-week",
+            "route": "schedule.index"
+        }
+    ]
+}
