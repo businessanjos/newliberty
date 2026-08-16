@@ -1,15 +1,20 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
+import fs from 'node:fs';
 import { semearSeVazio } from './seed';
 
 // Banco local em arquivo. Trocar por Postgres na hora de subir para produção
 // não muda nada acima desta camada — só este arquivo.
-const CAMINHO = path.join(process.cwd(), 'data', 'liberty.db');
+const PASTA = path.join(process.cwd(), 'data');
+const CAMINHO = path.join(PASTA, 'liberty.db');
 
 let _db: DatabaseSync | null = null;
 
 export function db(): DatabaseSync {
   if (_db) return _db;
+  // Git não versiona pasta vazia: num clone novo ou num servidor recém-criado
+  // este diretório não existe, e abrir o banco falharia.
+  fs.mkdirSync(PASTA, { recursive: true });
   _db = new DatabaseSync(CAMINHO);
   _db.exec('PRAGMA journal_mode = WAL;');
   _db.exec('PRAGMA foreign_keys = ON;');

@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "seed": "node --experimental-sqlite scripts/seed.mjs"
+    "start": "next start -p ${PORT:-3000}"
   },
   "dependencies": {
     "next": "15.5.23",
@@ -18,5 +17,8 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.5"
   }
 }
