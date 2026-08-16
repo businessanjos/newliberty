@@ -1,0 +1,22 @@
+{
+  "name": "liberty-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reconstrução do núcleo da Liberty: atendimento, funil, agenda e follow-up.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --experimental-sqlite scripts/seed.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.23",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
